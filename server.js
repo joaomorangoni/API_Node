@@ -12,6 +12,33 @@ const usuarios = []
 
 //CRIAR ROTAS
 
+app.put('/cadastro/:id', async (req,res)=>{
+
+    await prisma.usuario.update({
+        where:{
+            id:req.params.id
+        },
+        data:{
+            email:req.body.email,
+            name:req.body.name,
+            idade:req.body.idade
+        }
+    })
+    
+    res.status(201).json({"message":"Usuario Atualizado"})
+})
+
+app.delete('/cadastro/:id', async (req,res)=>{
+
+    await prisma.usuario.delete({
+        where:{
+            id:req.params.id
+        }
+    })
+    
+    res.status(201).json({"message":"Usuario Apagado"})
+})
+
 app.post('/cadastro', async (req,res)=>{
     
     await prisma.Usuario.create({
