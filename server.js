@@ -11,15 +11,15 @@ app.use(cors());
 
 // Rota para atualizar um cadastro
 app.put('/cadastro/:id', async (req, res) => {
-  const { name, email, idade } = req.body; // Recebendo dados do front-end
+  const { name, email, idade } = req.body; 
 
   try {
     await prisma.usuario.update({
       where: { id: req.params.id },
       data: {
-        name, // Alterar 'name' para 'nome' se necessário
+        name, 
         email,
-        idade: idade || null, // A idade pode ser nula
+        idade: idade || null, 
       },
     });
     res.status(201).json({ message: "Usuário Atualizado" });
@@ -44,14 +44,14 @@ app.delete('/cadastro/:id', async (req, res) => {
 
 // Rota para criar um novo cadastro
 app.post('/cadastro', async (req, res) => {
-  const { name, email, idade } = req.body; // Recebendo dados do front-end
+  const { name, email, idade } = req.body; 
 
   try {
     await prisma.usuario.create({
       data: {
-        name, // Alterar 'name' para 'nome' se necessário
+        name, 
         email,
-        idade: idade || null, // Idade pode ser opcional
+        idade: idade || null,
       },
     });
     res.status(201).json({ message: "Usuário Cadastrado", data: req.body });
